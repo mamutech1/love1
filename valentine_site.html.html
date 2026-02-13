@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ჩემი ვალენტინი ❤️</title>
+<style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#ff9ecb,#ffffff);color:#5a0030;overflow-x:hidden;text-align:center}
+  .container{padding:40px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  h1{font-size:clamp(28px,4vw,60px);margin-top:20px}
+  #type{border-right:3px solid pink;display:inline-block;padding-right:5px}
+  .slider{position:relative;width:90vw;max-width:900px;margin:30px auto}
+  .slider img{width:100%;border-radius:20px;display:none}
+  .slider img.active{display:block}
+  button{background:#ff3b7a;border:none;padding:12px 25px;color:white;border-radius:30px;font-size:clamp(14px,2vw,20px);cursor:pointer;margin-top:15px}
+  button:hover{background:#ff1f63}
+  .heart{position:fixed;top:-10px;color:#ff4d88;font-size:20px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 id="type"></h1>
+  <div class="slider">
+    <img src="photo1.jpg" class="active" />
+    <img src="photo2.jpg" />
+    <img src="photo3.jpg" />
+  </div>
+  <button onclick="kiss()">დამაჭირე 💋</button>
+  <p id="kissText"></p>
+</div>
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<script>
+// typing effect
+const text="გილოცავ ვალენტინობას ჩემო სიყვარულო ❤️";
+let i=0;
+function type(){
+ if(i<text.length){document.getElementById('type').textContent+=text.charAt(i);i++;setTimeout(type,70);} }
+type();
+
+// slider
+let index=0;
+setInterval(()=>{
+ const imgs=document.querySelectorAll('.slider img');
+ imgs[index].classList.remove('active');
+ index=(index+1)%imgs.length;
+ imgs[index].classList.add('active');
+},3000);
+
+// hearts rain
+setInterval(()=>{
+ const heart=document.createElement('div');
+ heart.className='heart';
+ heart.textContent='❤';
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.animationDuration=(3+Math.random()*4)+'s';
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),7000);
+},300);
+
+// kiss button
+function kiss(){
+ const music=document.getElementById('music');
+ music.play();
+ document.getElementById('kissText').textContent='უზომოდ და უსაზღვროდ მიყვარხარ მთელი ჩემი გულითა და არსებით გკოცნი ბეეევრს 💞';
+}
+</script>
+<div style="margin-top:40px">
+  <h2>იქნები ჩემი ვალენტინი? ❤️</h2>
+  <button onclick="yesLove()">კი 💖</button>
+  <button id="noBtn" onmouseover="runAway()">არა 😅</button>
+  <p id="answer"></p>
+</div>
+<script>
+function yesLove(){
+ document.getElementById('answer').textContent='ვიცოდი ❤️';
+ document.body.style.background='#ff2e63';
+ const big=document.createElement('h1');
+ big.textContent='გილოცავ ვალენტინობას 💞';
+ big.style.fontSize='clamp(40px,8vw,90px)';
+ big.style.marginTop='40px';
+ document.body.appendChild(big);
+ for(let i=0;i<120;i++){
+  const c=document.createElement('div');
+  c.textContent='❤';
+  c.style.position='fixed';
+  c.style.left=Math.random()*100+'vw';
+  c.style.top='-20px';
+  c.style.fontSize=(15+Math.random()*30)+'px';
+  c.style.animation='fall '+(2+Math.random()*3)+'s linear forwards';
+  document.body.appendChild(c);
+ }
+}
+function runAway(){
+ const btn=document.getElementById('noBtn');
+ btn.style.position='absolute';
+ btn.style.left=Math.random()*80+'vw';
+ btn.style.top=Math.random()*80+'vh';
+}
+</script>
+</body>
+</html>
